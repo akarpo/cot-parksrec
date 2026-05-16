@@ -1,0 +1,19 @@
+# Source PDFs (regenerable via scripts/fetch_budgets.py and cot-library/reports/)
+reports/
+budgets/
+
+# OCR / extracted-text caches (regenerable from PDFs)
+txt/
+oversized/
+
+# Test/scratch JSON (the canonical data/parksrec.json and data/budgets.json ARE committed)
+data/*_test.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

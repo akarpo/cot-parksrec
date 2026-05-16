@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City of Troy, Michigan — Parks &amp; Recreation Funding Analysis (FY2003–FY2025)</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5b6470;
+    --rule: #d8dde3;
+    --accent: #1f4e7a;
+    --bg: #fafbfc;
+    --highlight: #f3f6fa;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 28px 80px;
+  }
+  header.page {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header.page .eyebrow {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  header.page .subtitle {
+    color: var(--muted);
+    margin: 0;
+    font-size: 17px;
+  }
+  h2 {
+    margin: 48px 0 12px;
+    font-size: 22px;
+    color: var(--accent);
+  }
+  h3 {
+    margin: 28px 0 8px;
+    font-size: 17px;
+  }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  .callout {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+  }
+  section.exec {
+    background: #fff8e6;
+    border-left: 4px solid #c98a2e;
+    border-radius: 0 6px 6px 0;
+    padding: 18px 22px;
+    margin: 0 0 36px;
+  }
+  section.exec h2 {
+    color: #8a5a14;
+    margin-top: 0;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  section.exec p {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  section.exec p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 24px;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--highlight);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.note { color: var(--muted); font-size: 13px; }
+  small.yoy { font-size: 12px; font-weight: 500; display: block; margin-top: 2px; }
+  .yoy-up { color: #178a3a; }
+  .yoy-down { color: #c4322b; }
+  .cpi { color: #5b6470; font-weight: 500; }
+  tr.totals td { background: var(--highlight); border-top: 2px solid var(--accent); }
+  tr.gap td { background: #faf3e0; color: var(--muted); font-style: italic; }
+  caption {
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+    padding-bottom: 6px;
+    caption-side: top;
+  }
+  .legend {
+    color: var(--muted);
+    font-size: 13px;
+    margin: -8px 0 18px;
+  }
+  .era {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    background: #fff;
+  }
+  .era h3 { margin-top: 0; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--highlight);
+    color: var(--accent);
+    font-size: 12px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  ul.report-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 6px;
+  }
+  ul.report-grid li { margin: 0; }
+  ul.report-grid a {
+    display: block;
+    padding: 8px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+    background: #fff;
+  }
+  ul.report-grid a:hover { border-color: var(--accent); background: var(--highlight); }
+  ul.report-grid a .yr { font-weight: 600; color: var(--accent); }
+  ul.report-grid a.external::after { content: " \2197"; color: var(--muted); font-size: 12px; }
+  ul.report-grid a small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  footer.page {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer.page p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="page">
+  <h1>City of Troy — Parks &amp; Recreation Funding Analysis, FY2003 – FY2025</h1>
+  <p class="subtitle">Operating expenditures for the City's Parks and Recreation function, as reported in the General Fund of each Comprehensive / Annual Comprehensive Financial Report.</p>
+</header>
+
+<section class="exec">
+  <h2>Executive summary</h2>
+  <p>Unlike the public library, <strong>Parks and Recreation has no dedicated fund or millage</strong> — every dollar of Parks &amp; Rec operating spending flows out of the City's General Fund. There is no equivalent of the Library Fund's standalone Budgetary Comparison Schedule and no equivalent of its property-tax revenue stream. The line items reported are <em>Parks</em> and <em>Recreation</em> (combined as <em>Parks and recreation</em> before FY2014), under the General Fund's <em>Recreation and culture</em> function.</p>
+  <p>Combined Parks + Recreation operating expenditures rose from <strong>$7.42 M in FY2003 to $9.00 M in FY2025</strong> — a 21% nominal increase over 22 years. Over the same window, the U.S. CPI-U rose ~75%. <strong>Parks &amp; Rec OpEx has grown well below inflation cumulatively</strong>, but the picture inside that 22-year window is uneven: a recession-era contraction (FY2008–FY2010), a <strong>two-step −$2.5 M structural step-down during the FY2011–FY2012 Library Fund transition</strong> (which OCR of the FY2011 ACFR now resolves into −$1.55 M followed by −$0.93 M), a sharp COVID dip (FY2020–FY2021), and a fast post-COVID rebound (FY2022–FY2025) that has run hotter than inflation. Whether the recent acceleration represents catch-up to a pre-2011 baseline or a new spending trajectory is the live question.</p>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p>The City of Troy reports its Parks &amp; Recreation finances differently
+  in two distinct eras. This page summarizes where Parks &amp; Rec figures live
+  in each ACFR, reproduces the year-by-year actuals from FY2003 through FY2025,
+  and discusses why Parks &amp; Rec capital spending cannot be cleanly isolated
+  from the ACFR alone.</p>
+
+  <div class="callout">
+    <strong>Where Parks &amp; Rec figures live:</strong>
+    <br>FY2003 – FY2013: a single line, <em>Parks and recreation</em>, inside the <em>General Fund</em> under the <em>Recreation and culture</em> / <em>Culture and recreation</em> function.
+    <br>FY2014 – FY2025: split into two adjacent lines, <em>Parks</em> and <em>Recreation</em>, inside the <em>General Fund</em>.
+    <br><em>No dedicated Parks Fund and no City-of-Troy Parks &amp; Rec millage exists in any year of the analysis.</em> (The <em>ParksRec</em> column that appears in the statistical section's Direct &amp; Overlapping Property Tax Rates table starting in Tax Year 2024 is the Oakland County Parks &amp; Recreation millage — an overlapping government, not a City of Troy levy.)
+  </div>
+</section>
+
+<section>
+  <h2>General Fund Parks &amp; Rec operating expenditures, FY2003 – FY2025</h2>
+  <p class="legend">All figures are <em>actual</em> (not budget), in dollars, taken from the General Fund Budget-to-Actual Statement of Revenues, Expenditures and Changes in Fund Balance. The <em>Combined</em> column is <em>Parks</em> + <em>Recreation</em> for FY2014 onward, or the single <em>Parks and recreation</em> line for FY2003 – FY2013. <span class="yoy-up">YoY change (green when up)</span> / <span class="cpi">US CPI-U, June-over-June (gray)</span>. <em>Historic village and nature center</em> and the (now-defunct) <em>Library and museum</em> line are shown for context but excluded from the Parks &amp; Rec combined figure.</p>
+
+  <table>
+    <caption>Parks &amp; Rec operating expenditures (General Fund actuals), FY2003 – FY2025</caption>
+    <thead>
+      <tr>
+        <th>FY</th>
+        <th class="num">Parks</th>
+        <th class="num">Recreation</th>
+        <th class="num">Parks + Rec<br><small>combined</small></th>
+        <th class="num">Historic village<br><small>(context)</small></th>
+        <th class="num">Library + museum<br><small>(context)</small></th>
+        <th>PDF page</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2003</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">7,419,479<small class="yoy"><span class="yoy-down">—</span> / <span class="cpi">—</span></small></td><td class="num">—</td><td class="num">4,474,275</td><td>p. 48</td></tr>
+      <tr><td>2004</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">7,976,960<small class="yoy"><span class="yoy-up">+7.5%</span> / <span class="cpi">+3.3%</span></small></td><td class="num">—</td><td class="num">4,547,590</td><td>p. 48</td></tr>
+      <tr><td>2005</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">8,504,982<small class="yoy"><span class="yoy-up">+6.6%</span> / <span class="cpi">+2.5%</span></small></td><td class="num">—</td><td class="num">4,758,578</td><td>p. 45</td></tr>
+      <tr><td>2006</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">8,596,120<small class="yoy"><span class="yoy-up">+1.1%</span> / <span class="cpi">+4.3%</span></small></td><td class="num">—</td><td class="num">4,780,602</td><td>p. 46</td></tr>
+      <tr><td>2007</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">8,607,457<small class="yoy"><span class="yoy-up">+0.1%</span> / <span class="cpi">+2.7%</span></small></td><td class="num">—</td><td class="num">4,805,282</td><td>p. 43</td></tr>
+      <tr><td>2008</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">9,599,827<small class="yoy"><span class="yoy-up">+11.5%</span> / <span class="cpi">+5.0%</span></small></td><td class="num">—</td><td class="num">4,831,440</td><td>p. 47</td></tr>
+      <tr><td>2009</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">9,663,164<small class="yoy"><span class="yoy-up">+0.7%</span> / <span class="cpi">−1.4%</span></small></td><td class="num">—</td><td class="num">4,167,249</td><td>p. 45</td></tr>
+      <tr><td>2010</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">8,325,497<small class="yoy"><span class="yoy-down">−13.8%</span> / <span class="cpi">+1.1%</span></small></td><td class="num">—</td><td class="num">3,905,927</td><td>p. 43</td></tr>
+      <tr><td>2011</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">6,779,136<small class="yoy"><span class="yoy-down">−18.6%</span> / <span class="cpi">+3.6%</span></small></td><td class="num">—</td><td class="num">2,288,355</td><td>p. 42 (OCR)</td></tr>
+      <tr><td>2012</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">5,850,805<small class="yoy"><span class="yoy-down">−13.7%</span> / <span class="cpi">+1.7%</span></small></td><td class="num">74,910</td><td class="num">— moved to Library Fund —</td><td>p. 46</td></tr>
+      <tr><td>2013</td><td class="num note">— combined —</td><td class="num note">— combined —</td><td class="num">5,834,282<small class="yoy"><span class="yoy-down">−0.3%</span> / <span class="cpi">+1.8%</span></small></td><td class="num">67,630</td><td class="num">—</td><td>p. 42</td></tr>
+      <tr><td>2014</td><td class="num">2,209,637</td><td class="num">3,669,418</td><td class="num">5,879,055<small class="yoy"><span class="yoy-up">+0.8%</span> / <span class="cpi">+2.1%</span></small></td><td class="num">240,072</td><td class="num">—</td><td>p. 50</td></tr>
+      <tr><td>2015</td><td class="num">2,372,719</td><td class="num">3,887,644</td><td class="num">6,260,363<small class="yoy"><span class="yoy-up">+6.5%</span> / <span class="cpi">+0.1%</span></small></td><td class="num">263,506</td><td class="num">—</td><td>p. 49</td></tr>
+      <tr><td>2016</td><td class="num">2,432,264</td><td class="num">4,026,506</td><td class="num">6,458,770<small class="yoy"><span class="yoy-up">+3.2%</span> / <span class="cpi">+1.0%</span></small></td><td class="num">269,019</td><td class="num">—</td><td>p. 49</td></tr>
+      <tr><td>2017</td><td class="num">2,493,476</td><td class="num">4,136,259</td><td class="num">6,629,735<small class="yoy"><span class="yoy-up">+2.6%</span> / <span class="cpi">+1.6%</span></small></td><td class="num">297,610</td><td class="num">—</td><td>p. 49</td></tr>
+      <tr><td>2018</td><td class="num">2,705,366</td><td class="num">4,751,190</td><td class="num">7,456,556<small class="yoy"><span class="yoy-up">+12.5%</span> / <span class="cpi">+2.9%</span></small></td><td class="num">357,098</td><td class="num">—</td><td>p. 49</td></tr>
+      <tr><td>2019</td><td class="num">2,942,700</td><td class="num">4,584,300</td><td class="num">7,527,000<small class="yoy"><span class="yoy-up">+0.9%</span> / <span class="cpi">+1.6%</span></small></td><td class="num">368,973</td><td class="num">—</td><td>p. 52</td></tr>
+      <tr><td>2020</td><td class="num">2,849,090</td><td class="num">3,775,586</td><td class="num">6,624,676<small class="yoy"><span class="yoy-down">−12.0%</span> / <span class="cpi">+0.6%</span></small></td><td class="num">454,862</td><td class="num">—</td><td>p. 47</td></tr>
+      <tr><td>2021</td><td class="num">2,486,448</td><td class="num">2,662,314</td><td class="num">5,148,762<small class="yoy"><span class="yoy-down">−22.3%</span> / <span class="cpi">+5.4%</span></small></td><td class="num">365,688</td><td class="num">—</td><td>p. 48</td></tr>
+      <tr><td>2022</td><td class="num">2,807,531</td><td class="num">3,843,807</td><td class="num">6,651,338<small class="yoy"><span class="yoy-up">+29.2%</span> / <span class="cpi">+9.1%</span></small></td><td class="num">391,924</td><td class="num">—</td><td>p. 48</td></tr>
+      <tr><td>2023</td><td class="num">3,100,657</td><td class="num">4,445,482</td><td class="num">7,546,139<small class="yoy"><span class="yoy-up">+13.5%</span> / <span class="cpi">+3.0%</span></small></td><td class="num">418,566</td><td class="num">—</td><td>p. 36</td></tr>
+      <tr><td>2024</td><td class="num">3,248,193</td><td class="num">4,919,935</td><td class="num">8,168,128<small class="yoy"><span class="yoy-up">+8.2%</span> / <span class="cpi">+3.0%</span></small></td><td class="num">412,013</td><td class="num">—</td><td>p. 36</td></tr>
+      <tr><td>2025</td><td class="num">3,462,530</td><td class="num">5,536,264</td><td class="num">8,998,794<small class="yoy"><span class="yoy-up">+10.2%</span> / <span class="cpi">+2.7%</span></small></td><td class="num">511,255</td><td class="num">—</td><td>p. 36</td></tr>
+      <tr class="totals"><td><strong>Total</strong><br><small>FY2003&ndash;25, all 23 yrs</small></td><td class="num">&nbsp;</td><td class="num">&nbsp;</td><td class="num"><strong>173,117,375</strong></td><td class="num">&nbsp;</td><td class="num">&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <p class="legend"><strong>FY2011 figures were recovered via OCR.</strong> The FY2011 ACFR is a scanned image PDF with no embedded text layer; <a href="scripts/acfr.py"><code>scripts/acfr.py ocr</code></a> (pypdfium2 + Tesseract 5.4) was used to read PDF page 42 and the OCR'd numbers were cross-checked against the companion <a href="../cot-library/">cot-library</a> analysis (FY2011 Library and museum = $2,288,355 — identical to the cot-library figure). The OCR output is cached in <code>txt/ACFR_2011_p40-55.txt</code>.</p>
+  <p class="legend"><strong>The FY2010 → FY2012 step-down of ~$2.5 M (−30%) happened in two stages, both real operational changes, not just reclassification.</strong> With FY2011 OCR'd we can now place each step:
+    <br>&nbsp;&nbsp;&bull; <strong>FY2010 → FY2011: −$1.55 M (−18.6%)</strong> — happened during the year the Library Fund millage was voted on but before the new fund launched. <em>Library and museum</em> stayed on the General Fund and only dropped from $3.91 M to $2.29 M (−$1.62 M), so that explains its own move; the −$1.55 M in <em>Parks and recreation</em> is a separate, parallel cut.
+    <br>&nbsp;&nbsp;&bull; <strong>FY2011 → FY2012: −$0.93 M (−13.7%)</strong> — the year the Library Fund launched. The Library line vanishes from the General Fund entirely; <em>Parks and recreation</em> drops another $0.93 M with no obvious accounting reason.
+    <br>Together these are ~$2.5 M of operational reduction in Parks &amp; Recreation during the FY2011–FY2012 transition. The cause (program cuts, staff transfers, outsourcing, or movement of operations into enterprise funds — Sanctuary Lake golf course and the Aquatic Center are both enterprise funds today) is not visible in the ACFRs themselves.</p>
+  <p class="legend"><strong>YoY vs CPI:</strong> CPI-U source: <a href="https://www.bls.gov/news.release/cpi.nr0.htm">U.S. Bureau of Labor Statistics, CPI-U, 12-month change at June</a>.</p>
+</section>
+
+<section>
+  <h2>Long-run growth vs inflation</h2>
+  <table>
+    <thead>
+      <tr><th>Window</th><th class="num">Start</th><th class="num">End</th><th class="num">Parks + Rec growth</th><th class="num">CPI-U cumulative</th><th>Read</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Full window (FY2003 &rarr; FY2025)</td><td class="num">$7.42 M</td><td class="num">$9.00 M</td><td class="num">+21.3%</td><td class="num">+75.6%</td><td>Well below inflation</td></tr>
+      <tr><td>Pre-restructure (FY2003 &rarr; FY2010)</td><td class="num">$7.42 M</td><td class="num">$8.33 M</td><td class="num">+12.2%</td><td class="num">+18.6%</td><td>Roughly tracking inflation</td></tr>
+      <tr><td>Post-restructure (FY2014 &rarr; FY2025)</td><td class="num">$5.88 M</td><td class="num">$9.00 M</td><td class="num">+53.1%</td><td class="num">+35.3%</td><td>Outpacing inflation</td></tr>
+      <tr><td>Post-COVID (FY2021 &rarr; FY2025)</td><td class="num">$5.15 M</td><td class="num">$9.00 M</td><td class="num">+74.8%</td><td class="num">+18.7%</td><td>Sharp recovery + real growth</td></tr>
+    </tbody>
+  </table>
+  <p class="legend">"Read" is a one-line characterization, not an attribution to any particular cause. The post-restructure window is the cleanest comparison because Parks and Recreation are reported on separate lines for the full window.</p>
+</section>
+
+<section>
+  <h2>Is Parks &amp; Rec spending broken into CapEx vs. OpEx?</h2>
+  <p>Not in a way that is directly readable from a single page in the ACFR.</p>
+
+  <div class="era">
+    <h3>Operating side <span class="pill">readable on one page</span></h3>
+    <p>The General Fund Budget-to-Actual Statement breaks operations into <em>Parks</em>, <em>Recreation</em>, and <em>Historic village and nature center</em>. Those three lines are the entirety of the Parks &amp; Rec operating footprint as the City reports it. The current analysis treats <strong>Parks + Recreation</strong> as the comparable Parks &amp; Rec OpEx (per scoping choice); the historic-village/nature-center line is shown alongside but excluded from the combined figure.</p>
+  </div>
+
+  <div class="era">
+    <h3>Capital side <span class="pill">no per-function line</span></h3>
+    <p>The City's <em>Capital Projects Fund</em> aggregates capital outlay across all functions into a single <em>Capital outlay</em> line; it does not break out park or recreation projects from streets, public-safety vehicles, or facility work elsewhere. The capital-asset rollforward footnote (<em>Note: Capital Asset Activity</em>) reports additions by asset class — <em>Land</em>, <em>Buildings and improvements</em>, <em>Land improvements</em>, <em>Equipment</em>, <em>Vehicles</em>, <em>Infrastructure</em>, <em>Library books / audio-visual</em> — but does <strong>not</strong> contain a dedicated <em>Park improvements</em> line. Any park-related capital work is bundled into <em>Land improvements</em>, <em>Buildings and improvements</em>, or <em>Land</em> additions, along with all other municipal projects of the same kind.</p>
+    <p>This is a structural difference from the Library, where (a) for FY2003 – FY2011 the capital-asset footnote has a dedicated <em>Library books / audio-visual</em> line, and (b) from FY2012 onward the Library Fund's <em>Transfers Out → Capital Projects Fund</em> directly quantifies library-tagged capital. Parks &amp; Rec has neither mechanism.</p>
+  </div>
+
+  <p><strong>To attribute Capital Projects Fund spending to Parks &amp; Rec</strong> requires going beyond the ACFR — to the Capital Projects Fund's project-level detail (which is not republished in the ACFR), to the City's Capital Improvement Plan, or to council resolutions authorizing individual projects.</p>
+</section>
+
+<section>
+  <h2>What does Parks &amp; Rec actually spend the money on? (from the adopted budgets)</h2>
+  <p>The ACFR shows function totals; the City's <em>Adopted Budget</em> books break those totals into Business Units and project-level capital plan items. This section is built from the FY2024-25 and FY2025-26 Adopted Budgets — see <a href="METHODOLOGY.md">METHODOLOGY.md</a> for how the figures were pulled.</p>
+
+  <h3>1. Year-by-year Parks &amp; Rec spending — FY2003 through FY2025</h3>
+  <p class="legend">The ACFR actual is the audited end-of-year spending (function total under <em>Recreation and culture</em>). The Adopted Budget total is what the City Council passed at the start of the fiscal year (combined Parks-and-Recreation pre-FY2014, Parks Dept + Recreation Dept post-FY2014). Variance shows how the adopted budget compared to what ended up being spent. The Maintenance column is the portion of the Parks-side operating budget tagged to <em>Maintenance</em> or <em>Repair</em> Business Units. The Capital column is the Parks-tagged total from each year's Capital Projects Fund schedule.</p>
+  <table>
+    <caption>Parks &amp; Recreation actual operating, adopted operating, maintenance share, and capital outlay — FY2003 to FY2025</caption>
+    <thead>
+      <tr>
+        <th>FY</th>
+        <th class="num">ACFR actual<br><small>Parks + Recreation</small></th>
+        <th class="num">Adopted budget<br><small>operating, Parks + Rec</small></th>
+        <th class="num">Maintenance<br><small>(% of Parks Dept)</small></th>
+        <th class="num">Parks-tagged<br><small>capital outlay</small></th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2003</td><td class="num">7,419,479</td><td class="num">7,789,320<br><small class="yoy"><span class="yoy-up">+5.0% vs actual</span></small></td><td class="num">3,217,460<br><small class="pct">41% of Parks</small></td><td class="num">13,038,970<br><small class="pct">approximate</small></td><td>&nbsp;</td></tr>
+      <tr><td>2004</td><td class="num">7,976,960</td><td class="num">7,910,940<br><small class="yoy"><span class="yoy-down">−0.8% vs actual</span></small></td><td class="num">3,088,220<br><small class="pct">39% of Parks</small></td><td class="num">2,906,000<br><small class="pct">approximate</small></td><td>&nbsp;</td></tr>
+      <tr><td>2005</td><td class="num">8,504,982</td><td class="num">8,208,820<br><small class="yoy"><span class="yoy-down">−3.5% vs actual</span></small></td><td class="num">3,305,020<br><small class="pct">40% of Parks</small></td><td class="num">4,698,450<br><small class="pct">approximate</small></td><td>&nbsp;</td></tr>
+      <tr><td>2006</td><td class="num">8,596,120</td><td class="num">8,454,160<br><small class="yoy"><span class="yoy-down">−1.7% vs actual</span></small></td><td class="num">3,366,510<br><small class="pct">40% of Parks</small></td><td class="num">4,438,400<br><small class="pct">approximate</small></td><td>&nbsp;</td></tr>
+      <tr><td>2007</td><td class="num">8,607,457</td><td class="num">8,744,820<br><small class="yoy"><span class="yoy-up">+1.6% vs actual</span></small></td><td class="num">3,474,510<br><small class="pct">40% of Parks</small></td><td class="num">3,778,500</td><td>&nbsp;</td></tr>
+      <tr><td>2008</td><td class="num">9,599,827</td><td class="num">9,225,600<br><small class="yoy"><span class="yoy-down">−3.9% vs actual</span></small></td><td class="num">3,430,550<br><small class="pct">37% of Parks</small></td><td class="num">7,255,000</td><td>&nbsp;</td></tr>
+      <tr><td>2009</td><td class="num">9,663,164</td><td class="num">10,023,370<br><small class="yoy"><span class="yoy-up">+3.7% vs actual</span></small></td><td class="num">4,060,190<br><small class="pct">41% of Parks</small></td><td class="num">5,025,500</td><td>&nbsp;</td></tr>
+      <tr><td>2010</td><td class="num">8,325,497</td><td class="num">8,844,530<br><small class="yoy"><span class="yoy-up">+6.2% vs actual</span></small></td><td class="num">3,133,160<br><small class="pct">35% of Parks</small></td><td class="num">4,303,000</td><td>&nbsp;</td></tr>
+      <tr><td>2011</td><td class="num">6,779,136</td><td class="num">7,524,747<br><small class="yoy"><span class="yoy-up">+11.0% vs actual</span></small></td><td class="num">2,162,588<br><small class="pct">29% of Parks</small></td><td class="num">812,640</td><td>&nbsp;</td></tr>
+      <tr><td>2012</td><td class="num">5,850,805</td><td class="num">6,081,411<br><small class="yoy"><span class="yoy-up">+3.9% vs actual</span></small></td><td class="num">2,089,861<br><small class="pct">34% of Parks</small></td><td class="num">139,000</td><td>&nbsp;</td></tr>
+      <tr><td>2013</td><td class="num">5,834,282</td><td class="num">6,233,735<br><small class="yoy"><span class="yoy-up">+6.8% vs actual</span></small></td><td class="num">2,321,557<br><small class="pct">100% of Parks</small></td><td class="num">300,000</td><td>&nbsp;</td></tr>
+      <tr><td>2014</td><td class="num">5,879,055</td><td class="num">6,347,000<br><small class="yoy"><span class="yoy-up">+8.0% vs actual</span></small></td><td class="num">2,394,500<br><small class="pct">100% of Parks</small></td><td class="num">247,500</td><td>&nbsp;</td></tr>
+      <tr><td>2015</td><td class="num">6,260,363</td><td class="num">6,666,700<br><small class="yoy"><span class="yoy-up">+6.5% vs actual</span></small></td><td class="num">2,588,670<br><small class="pct">100% of Parks</small></td><td class="num">813,500</td><td>&nbsp;</td></tr>
+      <tr><td>2016</td><td class="num">6,458,770</td><td class="num">6,839,300<br><small class="yoy"><span class="yoy-up">+5.9% vs actual</span></small></td><td class="num">2,756,310<br><small class="pct">100% of Parks</small></td><td class="num">2,408,000</td><td>&nbsp;</td></tr>
+      <tr><td>2017</td><td class="num">6,629,735</td><td class="num">7,093,450<br><small class="yoy"><span class="yoy-up">+7.0% vs actual</span></small></td><td class="num">2,894,340<br><small class="pct">100% of Parks</small></td><td class="num">2,000,000</td><td>&nbsp;</td></tr>
+      <tr><td>2018</td><td class="num">7,456,556</td><td class="num">7,811,258<br><small class="yoy"><span class="yoy-up">+4.8% vs actual</span></small></td><td class="num">2,928,478<br><small class="pct">100% of Parks</small></td><td class="num">1,612,000</td><td>&nbsp;</td></tr>
+      <tr><td>2019</td><td class="num">7,527,000</td><td class="num">7,952,630<br><small class="yoy"><span class="yoy-up">+5.7% vs actual</span></small></td><td class="num">3,070,880<br><small class="pct">100% of Parks</small></td><td class="num">1,530,000</td><td>&nbsp;</td></tr>
+      <tr><td>2020</td><td class="num">6,624,676</td><td class="num">7,648,780<br><small class="yoy"><span class="yoy-up">+15.5% vs actual</span></small></td><td class="num">3,115,770<br><small class="pct">100% of Parks</small></td><td class="num">433,000</td><td>&nbsp;</td></tr>
+      <tr><td>2021</td><td class="num">5,148,762</td><td class="num">8,014,002<br><small class="yoy"><span class="yoy-up">+55.6% vs actual</span></small></td><td class="num">3,222,986<br><small class="pct">100% of Parks</small></td><td class="num">3,082,000</td><td>&nbsp;</td></tr>
+      <tr><td>2022</td><td class="num">6,651,338</td><td class="num">7,282,126<br><small class="yoy"><span class="yoy-up">+9.5% vs actual</span></small></td><td class="num">2,582,800<br><small class="pct">100% of Parks</small></td><td class="num">4,812,557<br><small class="pct">actual / amended</small></td><td>&nbsp;</td></tr>
+      <tr><td>2023</td><td class="num">7,546,139</td><td class="num">7,814,851<br><small class="yoy"><span class="yoy-up">+3.6% vs actual</span></small></td><td class="num">3,265,183<br><small class="pct">100% of Parks</small></td><td class="num">12,017,000</td><td>&nbsp;</td></tr>
+      <tr><td>2024</td><td class="num">8,168,128</td><td class="num">8,461,673<br><small class="yoy"><span class="yoy-up">+3.6% vs actual</span></small></td><td class="num">3,725,550<br><small class="pct">100% of Parks</small></td><td class="num">16,466,161<br><small class="pct">actual / amended</small></td><td>&nbsp;</td></tr>
+      <tr><td>2025</td><td class="num">8,998,794</td><td class="num">9,475,287<br><small class="yoy"><span class="yoy-up">+5.3% vs actual</span></small></td><td class="num">2,780,022<br><small class="pct">72% of Parks</small></td><td class="num">350,000</td><td>&nbsp;</td></tr>
+
+
+
+    </tbody>
+  </table>
+
+  <h4>What the data tell us about maintenance</h4>
+  <p>For years where the Business Unit detail is extractable, asset <em>maintenance</em> has consistently been the largest single use of the Parks-side operating budget:</p>
+  <ul>
+    <li><strong>FY2005-06 through FY2009-10</strong> — when "Parks and Recreation" was a unified department covering Parks + Recreation + Aquatic Center + Community Center + Senior Programs, the maintenance share of the unified department was <strong>35–41%</strong>. The remaining 60% went to programs (Recreation Programs, Senior Programs, Community Center, Summer/Winter), administration, and tree planting.</li>
+    <li><strong>FY2024-25 onward</strong> — after the Parks and Recreation departments were split, the Parks Department's BU detail shows maintenance / repair lines account for <strong>~72–73% of the Parks-side operating budget</strong>. Programs, special events, and tree planting moved to the Recreation Department or to dedicated tree-planting BUs.</li>
+    <li>The all-funds Parks-maintenance figure is even higher: in FY2024-25 the General Fund Parks Department's $3.87 M of operating spending was augmented by <strong>$1.19 M of Major + Local Street Fund transfers</strong> to Parks Maintenance (for right-of-way trees and street-island upkeep), giving a total <strong>all-funds Parks-maintenance budget of ~$5.06 M</strong>.</li>
+  </ul>
+  <p class="legend"><strong>Coverage: 23 of 23 fiscal years on all three series</strong> (Adopted operating, Maintenance share, Parks-tagged Capital outlay). The FY2010-11 document turned out to be a 3-year compressed budget (FY2010-11 / FY2011-12 / FY2012-13) published during the 2009-10 financial crisis — its 50 pages include the General Fund Expenditures by Object (p.20) and the Capital Fund per-department detail (p.44), so the FY2011 numbers are extractable from a different table than the modern budget format uses. Three older "Era A" budget books (FY2003 – FY2005) were scanned image PDFs and required OCR. The FY2008 book used a doubled-letter font rendering that initially blocked auto-extraction (resolved by anchoring on body content — the Parks-specific Business Unit lines — instead of the rendered header). Six FY2012 – FY2024 years where the auto-extractor was matching a sub-section "Total: Parks" line (typically a Capital Projects Fund sub-total of a few hundred K) were hand-resolved by locating the correct operating-budget Department Total page in each book.</p>
+  <p class="legend"><strong>Why is "Maintenance 100% of Parks" shown for FY2021, FY2023, and FY2024?</strong> Starting around FY2014, the City reorganized the Parks Department so that all of its Business Units roll up into a single Division called <em>Parks Maintenance</em>. At the Division level the City therefore classifies <strong>the entire Parks Department</strong> as maintenance. Inside that Division, the Business-Unit detail (visible in the FY2024-25 and FY2025-26 budgets) shows that ~85% of Parks Department spending is on Business Units explicitly named <em>Maintenance</em> or <em>Repair</em>; the remaining ~15% is on Administration, Special Events, and Tree Planting. So the 100% figure is the City's own Division-level classification; ~85% is the more meaningful Business-Unit-level breakdown.</p>
+
+  <h3>2. How does this compare to transfers from Parks &amp; Rec to the Capital Projects Fund?</h3>
+  <div class="callout"><strong>Answer: there are no such transfers.</strong> The Capital Projects Fund Summary in the FY2024-25 Adopted Budget (p.227–228) lists Transfers In totaling $7.93 M: Major Streets $4.0 M, Local Streets $2.0 M, <strong>Library Fund $1.73 M</strong>, and IT $200 K. There is no Parks/Rec transfer because <em>Parks &amp; Rec has no fund of its own</em> — Parks &amp; Rec operating costs flow out of the General Fund, and capital projects benefiting parks are funded by the Capital Projects Fund's own revenue (its dedicated Capital Operating millage of $7.6 M and grants of $3.1 M). The contrast with the Library Fund is sharp: <em>the Library moves $1.73 M/year of its own millage revenue into the Capital Projects Fund to buy books and renovate the library; Parks &amp; Rec has no equivalent mechanism.</em></div>
+
+  <h3>3. What net new assets were acquired or added by Parks &amp; Rec?</h3>
+  <p>From the Capital Projects Fund's project-level detail in the FY2024-25 Adopted Budget (p.231–248), Parks Maintenance Department (770) and Recreation Department (756) capital outlay over the past four fiscal years:</p>
+  <table>
+    <caption>Capital outlay budgeted/spent under Parks Maintenance + Recreation departments</caption>
+    <thead>
+      <tr><th>Fiscal year</th><th class="num">Parks Maint. Dept (770)<br><small>capital outlay</small></th><th class="num">Recreation Dept (756)<br><small>capital outlay</small></th><th class="num">Combined</th><th>Dominant projects</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>FY2021-22 actual</td><td class="num">2,026,824</td><td class="num">2,785,733</td><td class="num">4,812,557</td><td>Trails &amp; Pathways ($1.03 M), Civic Center Park/Skate &amp; Parking ($674 K), Community Center Annex Renovation ($2.77 M), Sylvan Glen Park ($220 K), Stine ($63 K — early site work)</td></tr>
+      <tr><td>FY2022-23 actual</td><td class="num">3,027,807</td><td class="num">2,960,896</td><td class="num">5,988,703</td><td>Community Center Annex Renovation ($2.75 M), <strong>Stine Park ($1.38 M)</strong>, Sylvan Glen ($796 K), Land Acquisition ($353 K), Various Land Improvements ($217 K)</td></tr>
+      <tr><td>FY2023-24 amended</td><td class="num">13,066,132</td><td class="num">3,400,029</td><td class="num">16,466,161</td><td><strong>Stine Park ($8.62 M peak year)</strong>, Sylvan Glen ($1.65 M), Raintree Park ($900 K), Community Center Annex Renovation ($2.91 M)</td></tr>
+      <tr><td>FY2024-25 adopted</td><td class="num">180,000</td><td class="num">170,000</td><td class="num">350,000</td><td>"Various Land Improvements," Annex Renovation &amp; Equipment closeout</td></tr>
+      <tr class="totals"><td><strong>4-year total</strong></td><td class="num"><strong>18,300,763</strong></td><td class="num"><strong>9,316,658</strong></td><td class="num"><strong>27,617,421</strong></td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <p>So Parks &amp; Rec added <strong>roughly $27.6 M of capital assets over four years</strong>, with two dominant projects: <strong>the Stine Community Park Pavilion + Ice Rink (~$10 M)</strong> and the <strong>Community Center Annex Renovation (~$11.9 M cumulative)</strong>. The FY2024-25 adopted budget is the cool-down year after Stine.</p>
+
+  <h3>4. How much did the Parks &amp; Rec budget grow when the Jeanne Stine Skate Park / Pavilion was added?</h3>
+  <p>"Jeanne Stine" actually refers to the <strong>Jeanne M. Stine Community Park</strong> (named after Troy's first female mayor). The park's signature additions are the <em>Pavilion</em> (mass-timber building with restrooms and Great Hall), the <em>Skating Ribbon / Ice Rink Amenity</em> (grand opening June 13, 2024), a separate skate park, and supporting infrastructure. The budget impact splits into capital and operating:</p>
+
+  <h4>Capital — paid through the Capital Projects Fund, not Parks &amp; Rec operating</h4>
+  <table>
+    <thead>
+      <tr><th>Fiscal year</th><th class="num">Stine Community Park CapEx</th><th>Where</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>FY2021-22 actual</td><td class="num">62,895</td><td>Land Improvements / Parks Maintenance Dept 770</td></tr>
+      <tr><td>FY2022-23 actual</td><td class="num">1,383,702</td><td>Land Improvements / Parks Maintenance Dept 770</td></tr>
+      <tr><td>FY2023-24 amended</td><td class="num">8,616,299</td><td>Land Improvements / Parks Maintenance Dept 770 (peak construction)</td></tr>
+      <tr><td>FY2024-25 adopted</td><td class="num">0</td><td>Project substantially complete</td></tr>
+      <tr class="totals"><td><strong>Total Stine CapEx</strong></td><td class="num"><strong>~10,062,896</strong></td><td>(City of Troy share — does not include external grants)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Operating — Recreation Department, Business Unit 753</h4>
+  <p>The ice rink amenity operations live in Recreation BU 753 ("Recreation") because the Recreation Department's <em>Ice Amenity/Pavilion</em> function is listed under that BU. The FY2024-25 Adopted Budget added <strong>Coordinator-Recreation Ice Rink (0.80 FTE)</strong> and <strong>Recreation Aide-Ice Rink (1.0 FTE)</strong>, plus janitorial and special-event staffing.</p>
+  <table>
+    <thead>
+      <tr><th>Fiscal year</th><th class="num">Recreation BU 753</th><th class="num">YoY change</th><th>Stine status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>FY2022-23 actual</td><td class="num">945,101</td><td class="num">—</td><td>Park under construction</td></tr>
+      <tr><td>FY2023-24 actual</td><td class="num">1,013,703</td><td class="num">+7.3%</td><td>Construction continuing, partial planning</td></tr>
+      <tr><td>FY2024-25 adopted</td><td class="num">1,276,530</td><td class="num"><strong>+25.9%</strong></td><td>Rink opens June 13, 2024 — partial-year operations begin</td></tr>
+      <tr><td>FY2025-26 adopted</td><td class="num">1,296,828</td><td class="num">+1.6%</td><td><strong>First full year</strong> of pavilion + ice rink operations</td></tr>
+    </tbody>
+  </table>
+  <p>The FY2025-26 Adopted Budget message states it directly: <em>"The City is planning the first full year of the Stine Community Park Pavilion &amp; Ice Rink Amenity in fiscal 2026. The budget reflects additional staffing and equipment to accommodate the additional services to be provided to the residents."</em></p>
+  <p><strong>Estimated incremental Stine operating cost: ~$300K/year</strong>, of which ~$120–150K is the two new ice-rink staff positions and the rest is supplies, programming, and facility operations. This is on top of the ~$10 M one-time capital cost.</p>
+
+  <h3>Cross-cutting observation</h3>
+  <div class="callout">In a typical year, Parks Maintenance operating spending (~$4.5–5 M across all funds) is <em>roughly double</em> the Parks-tagged capital spending. But that ratio flips violently during a major capital project — in FY2023-24, Parks-tagged capital was <strong>$13 M</strong> (Stine peak) against ~$4.5 M of operating maintenance. The capital projects are big lumps; the maintenance is the steady drum-beat keeping it all functional after the lumps end. The recent acceleration in operating-budget growth (see the FY2014→FY2025 +53% comparison above) is partly the operating consequence of having opened more / nicer assets to maintain — a Stine-rink coordinator and aide didn't exist before FY2025.</div>
+</section>
+
+<section>
+  <h2>Source documents</h2>
+  <p>All ACFRs / CAFRs as published by the City of Troy, MI, mirrored from the companion <a href="../cot-library/">cot-library</a> repo (same source PDFs). The three oversized scanned PDFs for FY2000 – FY2002 are not included here (link to the City's CMS as in cot-library).</p>
+
+  <h3>FY2000s</h3>
+  <ul class="report-grid">
+    <li><a class="external" href="https://cms6.revize.com/revize/citytroymi/2000%20CAFR.pdf"><span class="yr">FY2000</span><small>CAFR · 34 MB · City CMS</small></a></li>
+    <li><a class="external" href="https://cms6.revize.com/revize/citytroymi/2001%20CAFR.pdf"><span class="yr">FY2001</span><small>CAFR · 33 MB · City CMS</small></a></li>
+    <li><a class="external" href="https://cms6.revize.com/revize/citytroymi/2002%20CAFR.pdf"><span class="yr">FY2002</span><small>CAFR · 34 MB · City CMS</small></a></li>
+    <li><a href="reports/CAFR_2003.pdf"><span class="yr">FY2003</span><small>CAFR</small></a></li>
+    <li><a href="reports/CAFR_2004.pdf"><span class="yr">FY2004</span><small>CAFR</small></a></li>
+    <li><a href="reports/CAFR_2005.pdf"><span class="yr">FY2005</span><small>CAFR</small></a></li>
+    <li><a href="reports/CAFR_2006.pdf"><span class="yr">FY2006</span><small>CAFR · OCR</small></a></li>
+    <li><a href="reports/CAFR_2007.pdf"><span class="yr">FY2007</span><small>CAFR</small></a></li>
+    <li><a href="reports/ACFR_2008.pdf"><span class="yr">FY2008</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2009.pdf"><span class="yr">FY2009</span><small>ACFR</small></a></li>
+  </ul>
+
+  <h3>FY2010s</h3>
+  <ul class="report-grid">
+    <li><a href="reports/ACFR_2010.pdf"><span class="yr">FY2010</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2011.pdf"><span class="yr">FY2011</span><small>ACFR · scanned · OCR</small></a></li>
+    <li><a href="reports/ACFR_2012.pdf"><span class="yr">FY2012</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2013.pdf"><span class="yr">FY2013</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2014.pdf"><span class="yr">FY2014</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2015.pdf"><span class="yr">FY2015</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2016.pdf"><span class="yr">FY2016</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2017.pdf"><span class="yr">FY2017</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2018.pdf"><span class="yr">FY2018</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2019.pdf"><span class="yr">FY2019</span><small>ACFR</small></a></li>
+  </ul>
+
+  <h3>FY2020s</h3>
+  <ul class="report-grid">
+    <li><a href="reports/ACFR_2020.pdf"><span class="yr">FY2020</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2021.pdf"><span class="yr">FY2021</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2022.pdf"><span class="yr">FY2022</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2023.pdf"><span class="yr">FY2023</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2024.pdf"><span class="yr">FY2024</span><small>ACFR</small></a></li>
+    <li><a href="reports/ACFR_2025.pdf"><span class="yr">FY2025</span><small>ACFR</small></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the figures were extracted</h2>
+  <p>All figures in this analysis were extracted from the published PDFs using the scripts in <a href="scripts/"><code>scripts/</code></a>:</p>
+  <ul>
+    <li><code>acfr.py</code> — generic PDF utility (full-text dump, regex page search, table extraction, OCR for scanned and vector-rendered pages).</li>
+    <li><code>extract_parksrec.py</code> — locates the General Fund Budget-to-Actual statement in each ACFR and pulls actuals for <em>Parks</em>, <em>Recreation</em>, <em>Parks and recreation</em> (combined), <em>Library and museum</em>, <em>Historic village</em>, and the function total. Handles three known OCR / layout artifacts: a leading-digit split on 8+ digit numbers (e.g. <code>1 0,049,719</code>), a digit-space-comma split (<code>8 ,607,457</code>), and OCR'd thousands-period (<code>8.640.600</code> → <code>8,640,600</code>). Auto-falls-back to OCR when the PDF has no text layer (FY2011 ACFR).</li>
+    <li><code>fetch_budgets.py</code> — downloads adopted budget PDFs from troymi.gov per a hardcoded manifest. Idempotent.</li>
+  </ul>
+  <p>The full methodology — what kind of data lives in ACFRs vs. adopted budgets, where to find each, how to OCR the vector-rendered detail tables, common pitfalls — is documented in <a href="METHODOLOGY.md"><strong>METHODOLOGY.md</strong></a> at the root of this repo. This methodology applies equally to the companion <a href="../cot-library/">cot-library</a> analysis; the scripts are mirrored across both repos.</p>
+  <p>Output is written to <code>data/parksrec.json</code>. Run:</p>
+  <pre style="background: var(--highlight); padding: 12px; border-radius: 4px; font-size: 13px; overflow-x: auto;">python scripts/extract_parksrec.py reports/*.pdf --out data/parksrec.json
+python scripts/fetch_budgets.py --dest budgets
+python scripts/acfr.py ocr budgets/Adopted_Budget_FY2024-25.pdf --first 193 --last 197 --out txt/Parks_detail.txt</pre>
+</section>
+
+<footer class="page">
+  <p>Source: <a href="https://troymi.gov/departments/city_manager/financial_services/financial_documents.php">City of Troy, MI — Financial Services / Financial Documents</a>.</p>
+  <p>Companion analysis: <a href="../cot-library/">cot-library</a> covers the same fiscal years for the Public Library.</p>
+  <p>Analysis prepared from text extraction of the published CAFRs / ACFRs. FY2006 and FY2007 contained OCR artifacts that were normalized programmatically. FY2011 is a scanned image PDF with no embedded text layer; its General Fund Budget statement (PDF page 42) was OCR'd via pypdfium2 + Tesseract 5.4 and the recovered numbers cross-checked against the companion cot-library FY2011 figure.</p>
+</footer>
+
+</main>
+</body>
+</html>
